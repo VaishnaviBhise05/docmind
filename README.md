@@ -56,110 +56,6 @@ flowchart LR
 | Frontend | HTML, CSS, and JavaScript, with no build step |
 | DevOps | Docker, Docker Compose, GitHub Actions |
 
-## Getting started
-
-### Prerequisites
-
-- **Python 3.9 or newer**
-- An **Anthropic API key** from [console.anthropic.com](https://console.anthropic.com). The account needs a small credit balance.
-
-### Quick start
-
-```bash
-git clone https://github.com/VaishnaviBhise05/docmind.git
-cd docmind
-```
-
-Then run the start script:
-
-| System | Command |
-|---|---|
-| Windows | `run.bat` |
-| Mac / Linux | `./run.sh` |
-
-On the first run the script creates a `.env` file and stops. Open `.env`, paste your key, and run the script again:
-
-```
-ANTHROPIC_API_KEY=sk-ant-your-real-key
-```
-
-Open **http://127.0.0.1:8000** in your browser.
-
-> The first upload downloads a small embedding model (about 80 MB). This happens once.
-
-### Manual setup
-
-**Windows (PowerShell)**
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r backend\requirements.txt
-copy .env.example .env
-cd backend
-python -m uvicorn main:app --reload
-```
-
-**Mac / Linux**
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements.txt
-cp .env.example .env
-cd backend
-python -m uvicorn main:app --reload
-```
-
-Remember to put your real key in `.env` before starting the server.
-
-### Docker
-
-```bash
-docker compose up --build
-```
-
-The app runs at http://localhost:8000, and your documents are kept in a Docker volume.
-
-## Configuration
-
-| Variable | Required | Default | Description |
-|---|---|---|---|
-| `ANTHROPIC_API_KEY` | Yes | none | Your Anthropic API key |
-| `CLAUDE_MODEL` | No | `claude-sonnet-4-6` | Claude model used for answers |
-| `CHROMA_DIR` | No | `backend/chroma_data` | Where the vector database is stored |
-
-> **Never commit your `.env` file.** It is listed in `.gitignore`. Only `.env.example`, which holds a placeholder, belongs in the repository.
-
-## API reference
-
-Interactive docs are available at http://127.0.0.1:8000/docs while the server is running.
-
-| Method | Route | Description |
-|---|---|---|
-| `GET` | `/api/docs` | List uploaded documents |
-| `POST` | `/api/upload` | Upload a file (multipart form, field `file`) |
-| `DELETE` | `/api/docs/{name}` | Remove a document |
-| `POST` | `/api/ask` | Ask a question |
-
-Example request:
-
-```bash
-curl -X POST http://127.0.0.1:8000/api/ask \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What are the main conclusions?", "file": "report.pdf"}'
-```
-
-`file` is optional. Leave it out to search all documents.
-
-Example response:
-
-```json
-{
-  "answer": "The report concludes that ... [1][3]",
-  "sources": [
-    { "id": 1, "file": "report.pdf", "page": 4, "text": "..." }
-  ]
-}
-```
 
 ## Project structure
 
@@ -182,24 +78,6 @@ docmind/
 └── README.md
 ```
 
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `401 Unauthorized` when asking | The key in `.env` is missing or still says `your-key-here`. Paste a real key and restart the server |
-| `502 Bad Gateway` when asking | Usually no credit on the Anthropic account. Check Billing in the console |
-| `ERR_CONNECTION_REFUSED` | The server is not running. Start it again and keep the terminal open |
-| `No readable text found` | The PDF is a scan. Run OCR on it first |
-| `python is not recognized` | Reinstall Python and tick "Add Python to PATH" |
-| Port 8000 is busy | Add `--port 8001` to the uvicorn command |
-| PowerShell blocks `activate` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
-
-## Limitations
-
-- Scanned PDFs without selectable text are not supported (no OCR yet).
-- There is no login. Everyone using the running instance shares the same documents.
-- Each question is answered on its own, with no chat memory yet.
-
 ## Roadmap
 
 - [ ] Chat history and follow-up questions
@@ -209,14 +87,4 @@ docmind/
 - [ ] User accounts with private document libraries
 - [ ] Automated tests for retrieval quality
 
-## Contributing
 
-Issues and pull requests are welcome. For larger changes, please open an issue first to discuss what you would like to change.
-
-## License
-
-Released under the [MIT License](LICENSE).
-
-## Author
-
-Built by [Vaishnavi Bhise](https://github.com/VaishnaviBhise05).

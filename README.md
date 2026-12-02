@@ -61,21 +61,29 @@ flowchart LR
 
 ```
 docmind/
+├── .github/
+│   └── workflows/
+│       └── ci.yml             # automatic checks on every push
 ├── backend/
-│   ├── main.py            # FastAPI routes and error handling
-│   ├── ingest.py          # Text extraction and chunking
-│   ├── rag.py             # ChromaDB storage, retrieval, Claude answers
+│   ├── main.py                # FastAPI routes and error handling
+│   ├── ingest.py              # text extraction and chunking
+│   ├── rag.py                 # ChromaDB storage, retrieval, Claude answers
 │   └── requirements.txt
+├── docs/                      # NEW: screenshots 
+│   ├── 01-empty.png
+│   ├── 02-answer.png
+│   ├── 03-answer-dark.png
+│   └── 04-mobile.png
 ├── frontend/
-│   └── index.html         # Single-page interface
-├── .github/workflows/
-│   └── ci.yml             # Compile and chunking checks
-├── .env.example           # Template for your API key
-├── Dockerfile
+│   └── index.html             # the web interface
+├── .env.example               # placeholder only, no real key
+├── .gitignore
 ├── docker-compose.yml
-├── run.bat                # Windows start script
-├── run.sh                 # Mac / Linux start script
-└── README.md
+├── Dockerfile
+├── LICENSE                    # NEW: MIT license (optional)
+├── README.md                  # updated version
+├── run.bat                    # Windows start script
+└── run.sh                     # Mac / Linux start script
 ```
 
 ## Roadmap

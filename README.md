@@ -16,6 +16,7 @@
 
 Language models can sound confident while making things up. DocMind uses **Retrieval-Augmented Generation (RAG)** to keep answers grounded: it first finds the relevant passages in *your* files, then asks Claude to answer using only those passages. Every claim carries a numbered citation, and clicking it shows the original text and page, so answers are easy to verify.
 
+
 ## Features
 
 - Upload **PDF, TXT, and MD** files (up to 20 MB each)
